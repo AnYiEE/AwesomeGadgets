@@ -1,13 +1,31 @@
 diff --git a/lib/css.helper.js b/lib/css.helper.js
-index f527b34d8d8e900633cf0863f29f30d375c70727..ec91e2e355bcc13a305fa74b30d4f6536abc6434 100644
+index 015567232e9c2d70e3e07f05698f0c6117ac6597..8d77979b040494133920d5cac0159484e238bdcc 100644
 --- a/lib/css.helper.js
 +++ b/lib/css.helper.js
+@@ -71,7 +71,7 @@ const inject = () => {
+     ${this.inject('content', 'digest')}
+   }, 0);
+ };
+-    
++
+ ${isEsbuildBundleMode ? 'export { inject };' : ''}
+     `;
+   }
+@@ -82,7 +82,7 @@ ${isEsbuildBundleMode ? 'export { inject };' : ''}
+ 
+     return `
+ const content = ${contentPlaceholder};
+-const digest = ${digestPlaceholder};  
++const digest = ${digestPlaceholder};
+ const inject = () => {
+   setTimeout(() => {
+     if (!globalThis.document) {
 @@ -271,7 +271,7 @@ ${uniqNames.map(([o, l]) => `  "${o}": ${l}`).join(',\n')}
        filename: fullpath,
        cssModules: {
          dashedIdents: options?.dashedIndents,
--        pattern: options?.pattern ?? `${opt?.prefix ?? ''}__[local]_[hash]__${opt?.suffix ?? ''}`
-+        pattern: options?.pattern ?? `${opt?.prefix ? `${opt.prefix}__` : ''}[local]_[hash]${opt?.suffix ? `__${opt.suffix}` : ''}`
-       },
-       drafts: {
-         customMedia: true,
+-        pattern: options?.pattern ?? `${opt?.prefix ?? ''}__[local]_[hash]__${opt?.suffix ?? ''}`,
++        pattern: options?.pattern ?? `${opt?.prefix ? `${opt.prefix}__` : ''}[local]_[hash]${opt?.suffix ? `__${opt.suffix}` : ''}`,
+         pure: options?.pure ?? false,
+         animation: options?.animation ?? true,
+         customIdents: options?.customIdents ?? true,

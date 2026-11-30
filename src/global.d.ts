@@ -1,3 +1,7 @@
+/// <reference types="oojs-ui" />
+/// <reference types="jqueryui" />
+/// <reference types="less" />
+
 /**
  * @summary For import styles in TypeScript
  */
@@ -22,3 +26,9 @@ declare module '*.jpg';
 declare module '*.jpeg';
 declare module '*.png';
 declare module '*.svg';
+
+declare module '*.vue' {
+	import type {DefineComponent} from 'vue';
+	const component: DefineComponent<object, object, unknown>;
+	export default component;
+}

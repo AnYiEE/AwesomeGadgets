@@ -27,6 +27,7 @@ import alphaSort from 'alpha-sort';
 import {apiQueue} from '../deploy';
 import chalk from 'chalk';
 import {globSync} from 'glob';
+import globals from 'globals';
 import path from 'node:path';
 import {setTimeout} from 'node:timers/promises';
 
@@ -39,17 +40,17 @@ const deployPages: Record<string, string[]> = {};
  * @private
  */
 const eslintOnlyAllowES5 = new ESLint({
+	// Standalone config (do not inherit the flat config's TS parser, which ignores ecmaVersion).
+	// Default espree parser + ecmaVersion 5 rejects ES6+ syntax, preserving the ES5 deploy gate
+	// required by this upstream template (GLOBAL_REQUIRES_ES6 = false).
+	overrideConfigFile: true,
 	overrideConfig: {
-		plugins: ['eslint-plugin-es5'],
-		extends: ['plugin:es5/no-es2015', 'plugin:es5/no-es2016'],
-		env: {
-			browser: true,
-		},
-		parserOptions: {
+		languageOptions: {
 			ecmaVersion: 5,
+			sourceType: 'script',
+			globals: globals.browser,
 		},
 	},
-	useEslintrc: false,
 });
 
 /**
@@ -262,7 +263,7 @@ async function checkConfig(
 		isSkipAsk?: boolean;
 	}
 ): Promise<void>;
-// eslint-disable-next-line func-style
+
 async function checkConfig(
 	config: ReturnType<typeof loadConfig>,
 	{
@@ -369,7 +370,7 @@ async function makeEditSummary(
 		fallbackEditSummary?: string;
 	}
 ): Promise<string>;
-// eslint-disable-next-line func-style
+
 async function makeEditSummary(
 	isSkipAsk?: boolean,
 	{

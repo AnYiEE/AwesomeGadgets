@@ -16,15 +16,15 @@
 		"strict": true,
 
 		"allowImportingTsExtensions": true,
-		"baseUrl": ".",
 		"module": "ESNext",
-		"moduleResolution": "Node",
+		"moduleResolution": "bundler",
 		"paths": {
-			"~/*": ["src/*"]
+			"*": ["./*"],
+			"~/*": ["./src/*"],
+			"@/*": ["./src/*"]
 		},
 		"resolveJsonModule": true,
 
-		"downlevelIteration": true,
 		"newLine": "lf",
 		"noEmit": true,
 		"removeComments": false,
@@ -52,7 +52,7 @@
 		"incremental": true,
 		"skipLibCheck": true
 	},
-	"exclude": ["node_modules/types-mediawiki/scripts"],
+	"exclude": ["node_modules/types-mediawiki/scripts", "src/select2/select2.js"],
 	"include": ["node_modules/types-mediawiki", "scripts/**/*", "src/**/*", "src/**/*.vue"],
 
 	"vueCompilerOptions": {

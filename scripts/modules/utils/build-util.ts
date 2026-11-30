@@ -154,7 +154,6 @@ const generateTransformOptions = () => {
 		],
 		compact: false,
 		plugins: [
-			'@mrhenry/core-web',
 			path.join(__rootDir, 'scripts/modules/plugins/babel-plugin-convert-comments.ts'),
 			path.join(__rootDir, 'scripts/modules/plugins/babel-plugin-import-polyfills.ts'),
 		],
@@ -343,7 +342,7 @@ async function buildFiles(
 		licenseText: string | undefined;
 	}
 ): Promise<string[]>;
-// eslint-disable-next-line func-style
+
 async function buildFiles(
 	gadgetName: string,
 	type: 'script' | 'style',
