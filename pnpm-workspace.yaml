@@ -19,10 +19,8 @@ minimumReleaseAgeExclude:
 overrides:
   '@adobe/css-tools': '>=4.3.2'
   '@types/oojs-ui': latest
-  ansi-regex: '>=5.0.1'
   browserslist-config-wikimedia: latest
   dompurify: '>=3.4.11'
-  emoji-regex: latest
   fast-uri: '>=4.1.3'
   known-css-properties: latest
   ini: '>=1.3.6'
